@@ -33,7 +33,7 @@ The project is organized in a way that keeps things tidy and easy to manage:
 
 ## 🔒 Family Planner
 
-`/family` is a password-protected planner (guests, items, to-dos) that the whole family shares. It is not linked from the site. The page is in `src/family/` and its API is in `functions/api/family/`, which Cloudflare Pages deploys together with the site. The password and the lists live in Cloudflare, never in this public repository.
+`/family` is a password-protected planner (guests, items, vendors, budget, to-dos, ceremony steps) that the whole family shares. It is not linked from the site. The page is in `src/family/` and its API is in `functions/api/family/`, which Cloudflare Pages deploys together with the site. The password and the lists live in Cloudflare, never in this public repository.
 
 One-time setup in the Cloudflare dashboard:
 
