@@ -4,6 +4,9 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
 
+/family
+  X-Robots-Tag: noindex
+
 /static/*
   Cache-Control: public, max-age=31536000, immutable
 

@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, useLocation } from 'react-router-dom';
+import React, { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -12,6 +12,8 @@ import useLocalStorage from './hooks/useLocalStorage';
 import ScrollToTop from './components/ScrollToTop';
 import './index.css';
 
+// Loaded only on /family, so portfolio visitors never download it.
+const FamilyPage = lazy(() => import('./family/FamilyPage'));
 
 function ScrollToSection() {
   const location = useLocation();
@@ -25,6 +27,24 @@ function ScrollToSection() {
   }, [location]);
 
   return null;
+}
+
+function Portfolio({ theme, toggleTheme }) {
+  return (
+    <>
+      <Navbar currentTheme={theme} toggleTheme={toggleTheme} />
+      <ScrollToSection />
+      <main id="main">
+        <Hero />
+        <About />
+        <Projects />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
+      <ScrollToTop />
+    </>
+  );
 }
 
 export default function App() {
@@ -43,17 +63,17 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
     <Router>
-      <Navbar currentTheme={theme} toggleTheme={cycleTheme} />
-      <ScrollToSection />
-      <main id="main">
-        <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Contact />
-      </main>
-      <Footer />
-      <ScrollToTop />
+      <Routes>
+        <Route
+          path="/family"
+          element={
+            <Suspense fallback={null}>
+              <FamilyPage toggleTheme={cycleTheme} />
+            </Suspense>
+          }
+        />
+        <Route path="*" element={<Portfolio theme={theme} toggleTheme={cycleTheme} />} />
+      </Routes>
     </Router>
     </MotionConfig>
   );

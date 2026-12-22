@@ -31,6 +31,25 @@ The project is organized in a way that keeps things tidy and easy to manage:
 - Modular and reusable components
 - Resume download/view and contact form with email support
 
+## 🔒 Family Planner
+
+`/family` is a password-protected planner (guests, items, to-dos) that the whole family shares. It is not linked from the site. The page is in `src/family/` and its API is in `functions/api/family/`, which Cloudflare Pages deploys together with the site. The password and the lists live in Cloudflare, never in this public repository.
+
+One-time setup in the Cloudflare dashboard:
+
+1. Under **Storage & databases**, create a D1 database, for example `family-planner`. Tables are created automatically.
+2. In the Pages project, open **Settings > Bindings** and add a D1 database binding named `DB` that points to it.
+3. In **Settings > Variables and Secrets**, add a secret named `FAMILY_PASSWORD` with at least 10 characters. A phrase of several words is best.
+4. Redeploy so the settings take effect.
+
+Changing `FAMILY_PASSWORD` and redeploying signs everyone out.
+
+To run it locally, put `FAMILY_PASSWORD=...` in a `.dev.vars` file, then:
+
+```bash
+npm run build && npx wrangler pages dev build --d1 DB
+```
+
 ## 🚧 What's Next
 
 This portfolio is always a work in progress. I'm planning to:

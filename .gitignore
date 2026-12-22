@@ -24,3 +24,4 @@ yarn-error.log*
 
 # wrangler local state
 .wrangler
+.dev.vars
